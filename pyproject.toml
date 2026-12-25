@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apisentinel"
+version = "0.1.0"
+description = "Read-only API security auditing and authorization contract testing"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+apisentinel = "apisentinel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["apisentinel*"]

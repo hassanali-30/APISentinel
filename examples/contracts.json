@@ -1,0 +1,6 @@
+[
+  {"name": "anonymous-health", "path": "/health", "expected_status": 200},
+  {"name": "anonymous-account", "path": "/accounts/1", "expected_status": 401},
+  {"name": "owner-account", "path": "/accounts/1", "bearer_env": "DEMO_ALICE_TOKEN", "expected_status": 200},
+  {"name": "non-owner-account", "path": "/accounts/2", "bearer_env": "DEMO_ALICE_TOKEN", "expected_status": 403}
+]
