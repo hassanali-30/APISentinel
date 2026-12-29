@@ -42,8 +42,12 @@ def audit(document: dict, public_operations=()) -> list[Finding]:
         for i, server in enumerate(servers):
             if not isinstance(server, dict) or not isinstance(server.get("url"), str):
                 raise ValueError(f"{location}: server must contain a URL")
-            parsed = urlsplit(server["url"])
-            if parsed.scheme.lower() == "http" and parsed.hostname not in {"localhost", "127.0.0.1", "::1"}:
+            try:
+                parsed = urlsplit(server["url"])
+                hostname = parsed.hostname
+            except ValueError as exc:
+                raise ValueError(f"{location}.servers[{i}]: invalid server URL") from exc
+            if parsed.scheme.lower() == "http" and hostname not in {"localhost", "127.0.0.1", "::1"}:
                 add("TRANSPORT_HTTP", "high", f"{location}.servers[{i}]",
                     "An API server declares unencrypted HTTP.",
                     "Use HTTPS outside explicitly local development environments.")
