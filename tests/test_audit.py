@@ -35,6 +35,10 @@ class AuditTests(unittest.TestCase):
     def test_undefined_scheme(self):
         self.assertIn("UNKNOWN_SECURITY_SCHEME", self.rules(self.doc([{"missing": []}])))
 
+    def test_malformed_server_url_has_contextual_error(self):
+        with self.assertRaisesRegex(ValueError, r"root\.servers\[0\]: invalid server URL"):
+            audit(self.doc(servers=[{"url": "http://[::1"}]))
+
     def test_remote_plaintext(self):
         self.assertIn("TRANSPORT_HTTP", self.rules(self.doc(servers=[{"url": "http://api.example.test"}])))
 
