@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-apisentinel = "apisentinel.cli:main"
+apisentinel-gui = "apisentinel.gui:main"
 
 [tool.setuptools.packages.find]
 include = ["apisentinel*"]
